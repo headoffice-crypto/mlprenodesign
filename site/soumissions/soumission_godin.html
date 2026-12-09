@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soumission GODIN-01 — MLP Reno &amp; Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a1f2e;
+    --navy-2:#0d1117;
+    --navy-3:#2a3042;
+    --copper:#b58e5a;
+    --copper-2:#d4ad6f;
+    --copper-dk:#8c6a2a;
+    --ink:#111317;
+    --ink-2:#2a2d33;
+    --muted:#5a5d64;
+    --hint:#8a8d94;
+    --rule:#d9d9d9;
+    --rule-soft:#eeeeee;
+    --paper:#ffffff;
+    --cream:#faf6ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    background:#dcdde0; color:var(--ink);
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    line-height:1.55; font-size:11pt;
+  }
+  .nowrap{ white-space:nowrap }
+  .serif{ font-family:'Playfair Display',Georgia,serif }
+
+  .sheet{
+    max-width:7.8in; margin:28px auto; background:var(--paper);
+    box-shadow:0 2px 4px rgba(0,0,0,.08), 0 20px 60px rgba(0,0,0,.14);
+    overflow:hidden;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead{
+    background:
+      radial-gradient(ellipse at 85% 10%, rgba(212,173,111,0.22) 0%, rgba(212,173,111,0) 55%),
+      linear-gradient(135deg, #1a1f2e 0%, #161b27 55%, #0d1117 100%);
+    color:#fff;
+    padding:28px 48px 24px;
+    position:relative;
+  }
+  .masthead::after{
+    content:""; position:absolute; left:0; right:0; bottom:0;
+    height:4px; background:linear-gradient(90deg, var(--copper) 0%, var(--copper-2) 50%, var(--copper) 100%);
+  }
+  .mast-row{
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+  }
+  .mast-brand{ display:flex; align-items:center; gap:16px }
+  .monogram{
+    width:62px; height:62px; border-radius:12px;
+    background:#1f2535;
+    border:1.5px solid rgba(212,173,111,0.35);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .wordmark{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:24pt; font-weight:500; letter-spacing:-0.6px;
+    color:#fff; line-height:1;
+  }
+  .wordmark .amp{ color:var(--copper-2); font-style:italic; font-weight:600 }
+  .tagline{
+    font-size:7.5pt; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--copper-2); margin-top:8px; font-weight:500;
+  }
+  .mast-contact{
+    text-align:right; font-size:9pt; color:rgba(255,255,255,0.82); line-height:1.75;
+  }
+  .mast-contact .k{
+    color:var(--copper-2); font-size:7pt; text-transform:uppercase;
+    letter-spacing:1.6px; font-weight:600; margin-bottom:2px;
+  }
+  .mast-contact .v{ color:#fff; font-weight:500 }
+  .mast-contact .block + .block{ margin-top:8px }
+
+  /* ============ BODY ============ */
+  .body{ padding:36px 48px 44px; }
+
+  /* Doc title */
+  .doc-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; padding-bottom:16px; margin-bottom:22px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+  }
+  .doc-head::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:70px; height:3px; background:var(--copper);
+  }
+  .doc-title{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:22pt; font-weight:700; color:var(--navy); line-height:1.1;
+    letter-spacing:-0.3px; margin:0;
+  }
+  .doc-sub{ font-size:10pt; color:var(--muted); font-style:italic; margin-top:6px; }
+  .doc-ref{ text-align:right; font-size:9pt; color:var(--muted); }
+  .doc-ref .lbl{
+    display:block; font-size:7pt; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--hint); font-weight:600;
+  }
+  .doc-ref .val{
+    font-size:11pt; color:var(--navy); font-weight:700;
+    font-variant-numeric:tabular-nums; margin-top:2px;
+  }
+
+  /* Meta row */
+  .meta{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:0; margin-bottom:26px;
+    background:var(--cream);
+    border:1px solid #ecdfc2;
+    border-left:3px solid var(--copper);
+    padding:12px 18px;
+  }
+  .meta div{ font-size:9pt }
+  .meta .k{
+    color:var(--copper-dk); text-transform:uppercase; letter-spacing:1.4px;
+    font-size:7pt; font-weight:700; margin-bottom:3px;
+  }
+  .meta .v{ color:var(--navy); font-weight:600; font-variant-numeric:tabular-nums; font-size:9.5pt }
+
+  /* Parties */
+  .parties{
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+    margin-bottom:26px;
+  }
+  .party .k{
+    font-size:7.5pt; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--copper-dk); font-weight:700; margin-bottom:6px;
+  }
+  .party .n{ font-family:'Playfair Display',Georgia,serif; font-size:13pt; font-weight:600; color:var(--navy); margin-bottom:4px; line-height:1.2 }
+  .party .body{ font-size:9.5pt; color:var(--muted); line-height:1.6 }
+
+  /* Salutation + lead */
+  .salutation{ font-size:10pt; margin:0 0 10px; color:var(--ink-2); font-weight:500 }
+  .lead{ font-size:10pt; color:var(--ink-2); line-height:1.75; margin:0 0 26px; }
+
+  /* Inspiration image */
+  .inspo{
+    margin:0 0 28px; border:1px solid var(--rule);
+    background:#f6f2ea;
+    position:relative; overflow:hidden;
+  }
+  .inspo::before{
+    content:""; position:absolute; left:0; top:0; bottom:0;
+    width:3px; background:var(--copper);
+  }
+  .inspo-img{
+    display:block; width:100%; height:auto; max-height:320px;
+    object-fit:cover; background:#e9e1d1;
+  }
+  .inspo-cap{
+    padding:12px 18px 14px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    background:var(--cream);
+    border-top:1px solid #ecdfc2;
+  }
+  .inspo-cap .k{
+    font-size:7.5pt; text-transform:uppercase; letter-spacing:1.6px;
+    color:var(--copper-dk); font-weight:700;
+  }
+  .inspo-cap .t{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:11pt; color:var(--navy); font-weight:600; margin-top:2px;
+  }
+  .inspo-cap .n{
+    font-size:8.5pt; color:var(--muted); font-style:italic; text-align:right; max-width:52%;
+  }
+
+  /* Section heading */
+  h2.sec{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:14pt; font-weight:700; color:var(--navy);
+    margin:28px 0 12px; padding:0 0 8px;
+    border-bottom:2px solid var(--navy);
+    position:relative;
+  }
+  h2.sec::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:50px; height:2px; background:var(--copper);
+  }
+  h2.sec .counter{
+    float:right; font-family:'Inter',sans-serif; font-size:8pt; color:var(--copper-dk);
+    letter-spacing:1.5px; text-transform:uppercase; font-weight:700;
+    margin-top:6px;
+  }
+
+  /* Items table */
+  table.items{ width:100%; border-collapse:collapse; margin:4px 0 0 }
+  table.items thead th{
+    background:var(--navy); color:#fff;
+    text-align:left; font-size:8pt; letter-spacing:1.4px; text-transform:uppercase;
+    font-weight:600; padding:10px 12px;
+  }
+  table.items thead th.r{ text-align:right }
+  table.items tbody td{
+    padding:12px 12px; border-bottom:1px solid var(--rule-soft);
+    font-size:10pt; color:var(--ink-2); vertical-align:top;
+  }
+  table.items tbody tr:nth-child(even) td{ background:#fafafa }
+  table.items tbody td.r{
+    text-align:right; font-variant-numeric:tabular-nums;
+    color:var(--navy); font-weight:600; white-space:nowrap;
+  }
+  table.items .n-col{
+    width:30px; padding-top:14px;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:12pt; color:var(--copper); font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  table.items .title{ font-weight:600; color:var(--navy); font-size:10.5pt }
+  table.items .sub{ font-size:9pt; color:var(--muted); margin-top:3px; line-height:1.5 }
+  table.items tbody tr:last-child td{ border-bottom:2px solid var(--navy) }
+
+  /* Totals */
+  .totals-wrap{ display:flex; justify-content:flex-end; margin-top:16px; }
+  .totals{ min-width:360px; background:#fff; border:1px solid var(--rule); }
+  .totals table{ width:100%; border-collapse:collapse }
+  .totals td{
+    padding:8px 16px; font-size:9.5pt; color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .totals td.v{ text-align:right; color:var(--ink); white-space:nowrap; font-weight:500 }
+  .totals tr.grand td{
+    background:var(--navy); color:#fff;
+    border-bottom:none; padding:14px 16px;
+    font-size:11pt; font-weight:700;
+  }
+  .totals tr.grand td.v{ color:var(--copper-2); font-size:11.5pt }
+  .totals-note{
+    text-align:right; margin-top:8px; font-size:8.5pt; color:var(--muted); font-style:italic;
+  }
+
+  /* Articles */
+  .articles{ margin-top:4px }
+  .article{ margin:14px 0 0; padding:0; page-break-inside:avoid; }
+  .article-head{
+    display:flex; align-items:baseline; gap:12px; margin:0 0 6px;
+    padding-bottom:4px; border-bottom:1px dotted var(--rule);
+  }
+  .article-head .num{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:14pt; color:var(--copper); font-weight:700; line-height:1;
+    min-width:28px;
+  }
+  .article-head .t{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:12pt; font-weight:600; color:var(--navy); line-height:1.2;
+  }
+  .article-body{
+    font-size:9.75pt; color:var(--ink-2); line-height:1.7;
+    padding-left:40px;
+  }
+  .article-body strong{ color:var(--navy); font-weight:700 }
+  .article-body em{ color:var(--copper-dk); font-style:italic }
+
+  /* Payment schedule */
+  .sched{ margin-top:4px; border:1px solid var(--rule); background:#fff }
+  .sched table{ width:100%; border-collapse:collapse }
+  .sched thead th{
+    background:#f1ece2; color:var(--navy);
+    text-align:left; font-size:8pt; letter-spacing:1.4px; text-transform:uppercase;
+    font-weight:700; padding:10px 14px; border-bottom:1px solid #e3dac5;
+  }
+  .sched thead th.r{ text-align:right }
+  .sched tbody td{
+    padding:12px 14px; border-bottom:1px solid var(--rule-soft);
+    font-size:9.75pt; color:var(--ink-2); vertical-align:top;
+    font-variant-numeric:tabular-nums;
+  }
+  .sched tbody td.r{ text-align:right; color:var(--navy); font-weight:600; white-space:nowrap }
+  .sched .lbl{ font-weight:600; color:var(--navy) }
+  .sched .pct{
+    display:inline-block; margin-left:6px;
+    background:var(--copper-2); color:#fff;
+    font-size:7.5pt; font-weight:700; letter-spacing:0.8px;
+    padding:2px 7px; border-radius:10px; vertical-align:middle;
+  }
+  .sched .breakdown{ font-size:8.5pt; color:var(--muted); margin-top:3px }
+  .sched tfoot td{
+    background:var(--navy); color:#fff;
+    padding:12px 14px; font-size:10pt; font-weight:700;
+  }
+  .sched tfoot td.r{ color:var(--copper-2); text-align:right; white-space:nowrap }
+
+  /* Payment methods / terms */
+  .pay-methods{
+    margin-top:18px; padding:16px 20px;
+    background:var(--cream); border:1px solid #ecdfc2; border-left:4px solid var(--copper);
+    font-size:9.5pt; color:var(--ink-2); line-height:1.7;
+  }
+  .pay-methods .k{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:11pt; font-weight:700; color:var(--navy); margin-bottom:6px;
+  }
+  .pay-methods ul{ margin:4px 0 0; padding-left:20px }
+  .pay-methods li{ margin:2px 0 }
+
+  /* Conditions */
+  .conditions{
+    font-size:9pt; color:var(--muted); line-height:1.7;
+    columns:2; column-gap:32px; column-rule:1px solid var(--rule-soft);
+    margin-top:8px;
+  }
+  .conditions p{ margin:0 0 10px; break-inside:avoid }
+  .conditions strong{ color:var(--navy); font-weight:700 }
+
+  /* Signature block */
+  .sign{
+    margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:36px;
+    page-break-inside:avoid;
+  }
+  .sign .line{
+    border-bottom:1px solid var(--navy); height:40px;
+  }
+  .sign .cap{
+    margin-top:6px; font-size:8pt; letter-spacing:1.4px; text-transform:uppercase;
+    color:var(--muted); font-weight:600;
+  }
+
+  /* Footer band */
+  .footer-band{
+    margin-top:36px;
+    background:var(--navy);
+    color:rgba(255,255,255,0.78);
+    padding:14px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:8.5pt;
+    position:relative;
+  }
+  .footer-band::before{
+    content:""; position:absolute; left:0; right:0; top:0;
+    height:3px; background:linear-gradient(90deg, var(--copper) 0%, var(--copper-2) 50%, var(--copper) 100%);
+  }
+  .footer-band .brand-foot{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:11pt; color:#fff; font-weight:600; letter-spacing:0;
+  }
+  .footer-band .right{ text-align:right; font-size:8pt; letter-spacing:0.5px }
+  .footer-band .right .copper{ color:var(--copper-2); font-weight:600 }
+
+  /* Floating "download PDF" helper — hidden on print */
+  .dl{
+    position:fixed; right:18px; bottom:18px; z-index:50;
+    background:var(--navy); color:#fff;
+    padding:12px 18px; border-radius:999px;
+    font-size:10pt; font-weight:600; letter-spacing:0.3px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    cursor:pointer; border:1px solid rgba(255,255,255,0.1);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .dl:hover{ background:#2a3042 }
+  .dl .dot{ color:var(--copper-2) }
+
+  /* Print */
+  @page { size:Letter; margin:0; }
+  @media print{
+    body{ background:#fff }
+    .sheet{ box-shadow:none; margin:0; max-width:none }
+    .masthead{ padding:22mm 14mm 10mm }
+    .body{ padding:10mm 14mm }
+    .footer-band{ padding:4mm 14mm }
+    .article, .totals-wrap, h2.sec, .sched, .pay-methods, .sign, .inspo{ page-break-inside:avoid }
+    h2.sec{ page-break-after:avoid }
+    .dl{ display:none !important }
+  }
+</style>
+</head>
+<body>
+
+<button class="dl" onclick="window.print()">
+  <span class="dot">●</span> Télécharger en PDF
+</button>
+
+<div class="sheet">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="mast-brand">
+        <div class="monogram">
+          <svg width="40" height="40" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d4ad6f"/>
+                <stop offset="100%" stop-color="#b58e5a"/>
+              </linearGradient>
+            </defs>
+            <path d="M 0 108 L 0 0 L 24 0 L 54 66 L 84 0 L 108 0 L 108 108 L 88.5 108 L 88.5 36 L 63 90 L 45 90 L 19.5 36 L 19.5 108 Z"
+                  fill="url(#mg)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="wordmark">MLP Reno <span class="amp">&amp;</span> Design</div>
+          <div class="tagline">Entrepreneur&nbsp;Général &middot; Rénovation&nbsp;Résidentielle</div>
+        </div>
+      </div>
+      <div class="mast-contact">
+        <div class="block">
+          <div class="k">Licence RBQ</div>
+          <div class="v">5847-0378-01</div>
+        </div>
+        <div class="block">
+          <div class="k">Contact</div>
+          <div class="v">(450)&nbsp;500-8936</div>
+          <div class="v">headoffice@mlpexperience.com</div>
+          <div class="v">mlprenodesign.ca</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <div class="body">
+
+    <!-- Doc head -->
+    <div class="doc-head">
+      <div>
+        <h1 class="doc-title">Soumission</h1>
+        <div class="doc-sub">Ponçage et finition de planchers de bois &mdash; 245, 49<sup>e</sup>&nbsp;Avenue, Lachine</div>
+      </div>
+      <div class="doc-ref">
+        <span class="lbl">Référence</span>
+        <span class="val">GODIN-01</span>
+      </div>
+    </div>
+
+    <!-- Meta -->
+    <div class="meta">
+      <div>
+        <div class="k">Date d&rsquo;émission</div>
+        <div class="v">8 décembre 2026</div>
+      </div>
+      <div>
+        <div class="k">Validité</div>
+        <div class="v">30 jours</div>
+      </div>
+      <div>
+        <div class="k">Superficie visée</div>
+        <div class="v">600 à 700 pi²</div>
+      </div>
+      <div>
+        <div class="k">Durée prévue</div>
+        <div class="v">5 à 7 jours ouvrables</div>
+      </div>
+    </div>
+
+    <!-- Parties -->
+    <div class="parties">
+      <div class="party">
+        <div class="k">Préparée pour</div>
+        <div class="n">Isabelle Godin</div>
+        <div class="body">
+          245, 49<sup>e</sup>&nbsp;Avenue<br>
+          Lachine (Québec)&nbsp;H8T&nbsp;2S7<br>
+          (514)&nbsp;637-5543 &middot; godini64@yahoo.ca
+        </div>
+      </div>
+      <div class="party">
+        <div class="k">Préparée par</div>
+        <div class="n">MLP Reno &amp; Design</div>
+        <div class="body">Entrepreneur général &mdash; Licence RBQ 5847-0378-01<br>(450)&nbsp;500-8936 &middot; headoffice@mlpexperience.com</div>
+      </div>
+    </div>
+
+    <!-- Salutation + lead -->
+    <p class="salutation">Madame Godin,</p>
+    <p class="lead">
+      À la suite de notre échange et de l&rsquo;évaluation des aires visées au rez-de-chaussée de votre résidence,
+      nous avons le plaisir de vous soumettre notre proposition pour le <strong>ponçage, le rebouchage et la
+      finition de vos planchers de bois</strong>. Les montants ci-dessous comprennent la main-d&rsquo;œuvre, les matériaux,
+      la protection des lieux, la gestion des travaux et l&rsquo;évacuation des résidus de ponçage.
+    </p>
+
+    <!-- Inspiration image -->
+    <figure class="inspo" style="margin:0 0 28px">
+      <img class="inspo-img" src="godin-inspiration.jpg" alt="Exemple d&rsquo;ambiance — cuisine et aire ouverte après finition de plancher"
+           onerror="this.style.display='none'; this.parentElement.querySelector('.inspo-fallback').style.display='block';">
+      <div class="inspo-fallback" style="display:none; padding:36px 22px; text-align:center; color:var(--muted); font-size:9.5pt; font-style:italic; background:#f6f2ea;">
+        Image d&rsquo;ambiance &mdash; à ajouter au dossier (fichier&nbsp;: <code>godin-inspiration.jpg</code>).
+      </div>
+      <figcaption class="inspo-cap">
+        <div>
+          <div class="k">Pour inspiration</div>
+          <div class="t">Une aire ouverte lumineuse, chaleureuse et sans joints visibles.</div>
+        </div>
+        <div class="n">
+          Visuel fourni à titre indicatif seulement &mdash; teinte et essence finales à déterminer avec la cliente.
+        </div>
+      </figcaption>
+    </figure>
+
+    <!-- Sommaire -->
+    <h2 class="sec">Sommaire des travaux <span class="counter">2&nbsp;postes</span></h2>
+    <table class="items">
+      <thead>
+        <tr>
+          <th colspan="2">Poste</th>
+          <th class="r">Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="n-col">01</td>
+          <td>
+            <div class="title">Main-d&rsquo;œuvre &mdash; Ponçage et finition</div>
+            <div class="sub">Préparation, protection, ponçage progressif, rebouchage, scellant et vernis. Rez-de-chaussée (600 à 700&nbsp;pi²).</div>
+          </td>
+          <td class="r">14&nbsp;500,00&nbsp;$</td>
+        </tr>
+        <tr>
+          <td class="n-col">02</td>
+          <td>
+            <div class="title">Matériaux et produits de finition</div>
+            <div class="sub">Abrasifs, pâte de rebouchage, teinture (si retenue), scellant, vernis polyuréthane qualité professionnelle,
+                               pellicules de protection, filtres HEPA. <em>Taxes incluses dans cette ligne.</em></div>
+          </td>
+          <td class="r">13&nbsp;500,00&nbsp;$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-wrap">
+      <div class="totals">
+        <table>
+          <tr>
+            <td>Sous-total avant taxes</td>
+            <td class="v">28&nbsp;000,00&nbsp;$</td>
+          </tr>
+          <tr>
+            <td>TPS (5&nbsp;%)</td>
+            <td class="v">1&nbsp;400,00&nbsp;$</td>
+          </tr>
+          <tr>
+            <td>TVQ (9,975&nbsp;%)</td>
+            <td class="v">2&nbsp;793,00&nbsp;$</td>
+          </tr>
+          <tr class="grand">
+            <td>Total taxes incluses</td>
+            <td class="v">32&nbsp;193,00&nbsp;$</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="totals-note">Prix ferme pour la portée décrite. Toute surface additionnelle ou condition cachée sera chiffrée séparément.</div>
+
+    <!-- Scope / Articles -->
+    <h2 class="sec">Détail des travaux <span class="counter">Articles 1&nbsp;à&nbsp;5</span></h2>
+
+    <div class="articles">
+
+      <div class="article">
+        <div class="article-head"><span class="num">01</span><span class="t">Aires visées &mdash; Rez-de-chaussée</span></div>
+        <div class="article-body">
+          Les travaux portent sur une superficie estimée entre <strong>600 et 700&nbsp;pi²</strong> au rez-de-chaussée,
+          soit&nbsp;: <strong>le corridor, le salon, la cuisine et la salle à manger</strong>.
+          <em>Les chambres à coucher et l&rsquo;escalier sont exclus</em> de la présente soumission et pourront
+          faire l&rsquo;objet d&rsquo;une proposition distincte.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-head"><span class="num">02</span><span class="t">Protection et préparation des lieux</span></div>
+        <div class="article-body">
+          Déplacement des meubles légers, pose de pellicule de protection sur les armoires, portes, plinthes et appareils
+          électroménagers, mise en place de rideaux antipoussière aux ouvertures, et scellement des conduits de ventilation
+          desservant les aires de travail afin de limiter la migration de poussière vers les autres pièces.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-head"><span class="num">03</span><span class="t">Ponçage et rebouchage du plancher</span></div>
+        <div class="article-body">
+          Ponçage progressif en trois étapes (grossier, intermédiaire, fin) à l&rsquo;aide d&rsquo;équipement industriel muni de
+          filtres à poussière. Ponçage des bordures et des coins à la sableuse de contour. <strong>Rebouchage des
+          fentes et clous apparents</strong> à la pâte de bois teintée, puis finition au papier fin pour obtenir une
+          surface uniforme prête à recevoir la finition.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-head"><span class="num">04</span><span class="t">Teinture (optionnelle) et finition</span></div>
+        <div class="article-body">
+          Application, au choix de la cliente, d&rsquo;une <strong>teinture à base d&rsquo;eau ou d&rsquo;huile</strong>
+          (couleur à confirmer sur échantillon&nbsp;avant exécution), suivie d&rsquo;un scellant et de
+          <strong>trois couches de vernis polyuréthane</strong> de qualité commerciale (fini au choix&nbsp;: mat, satiné
+          ou semi-lustré). Ponçage léger entre les couches et dépoussiérage soigné avant chaque application.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-head"><span class="num">05</span><span class="t">Nettoyage et livraison</span></div>
+        <div class="article-body">
+          Évacuation complète des résidus de ponçage, nettoyage des aires contigües, remise en place des meubles légers
+          et inspection finale avec la cliente. Remise d&rsquo;une <strong>fiche d&rsquo;entretien</strong> pour la préservation
+          de la finition et une <strong>garantie de main-d&rsquo;œuvre de 12&nbsp;mois</strong> contre tout défaut d&rsquo;application.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Payment schedule -->
+    <h2 class="sec">Échéancier des paiements <span class="counter">4&nbsp;versements</span></h2>
+    <div class="sched">
+      <table>
+        <thead>
+          <tr>
+            <th>Versement</th>
+            <th>Déclencheur</th>
+            <th class="r">Montant taxes incluses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="lbl">Dépôt<span class="pct">20&nbsp;%</span></div>
+              <div class="breakdown">Sous-total 5&nbsp;600,00&nbsp;$ + TPS 280,00&nbsp;$ + TVQ 558,60&nbsp;$</div>
+            </td>
+            <td>À la signature de la soumission</td>
+            <td class="r">6&nbsp;438,60&nbsp;$</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="lbl">Avant début des travaux<span class="pct">40&nbsp;%</span></div>
+              <div class="breakdown">Sous-total 11&nbsp;200,00&nbsp;$ + TPS 560,00&nbsp;$ + TVQ 1&nbsp;117,20&nbsp;$</div>
+            </td>
+            <td>72&nbsp;h avant la mobilisation du chantier</td>
+            <td class="r">12&nbsp;877,20&nbsp;$</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="lbl">Mi-parcours<span class="pct">30&nbsp;%</span></div>
+              <div class="breakdown">Sous-total 8&nbsp;400,00&nbsp;$ + TPS 420,00&nbsp;$ + TVQ 837,90&nbsp;$</div>
+            </td>
+            <td>À la fin du ponçage, avant la finition</td>
+            <td class="r">9&nbsp;657,90&nbsp;$</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="lbl">Fin des travaux<span class="pct">10&nbsp;%</span></div>
+              <div class="breakdown">Sous-total 2&nbsp;800,00&nbsp;$ + TPS 140,00&nbsp;$ + TVQ 279,30&nbsp;$</div>
+            </td>
+            <td>À la livraison et inspection finale</td>
+            <td class="r">3&nbsp;219,30&nbsp;$</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">Total des versements &mdash; taxes incluses</td>
+            <td class="r">32&nbsp;193,00&nbsp;$</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Payment methods -->
+    <div class="pay-methods">
+      <div class="k">Modes de paiement acceptés</div>
+      <ul>
+        <li>Virement&nbsp;Interac à <strong>headoffice@mlpexperience.com</strong> (mode à privilégier)</li>
+        <li>Chèque à l&rsquo;ordre de <strong>MLP Reno &amp; Design inc.</strong></li>
+        <li>Virement bancaire &mdash; coordonnées fournies sur demande</li>
+      </ul>
+    </div>
+
+    <!-- Conditions -->
+    <h2 class="sec">Conditions générales</h2>
+    <div class="conditions">
+      <p><strong>Prix ferme.</strong> Les montants indiqués correspondent à la portée des travaux décrite ci-dessus,
+        pour une superficie de 600 à 700&nbsp;pi². Toute surface additionnelle, planche à remplacer ou condition
+        cachée (dégât d&rsquo;eau, moisissure, sous-plancher endommagé) sera chiffrée séparément et soumise par écrit
+        avant exécution.</p>
+      <p><strong>Accès et conditions du chantier.</strong> La cliente libère les aires de travail des petits objets,
+        tapis et meubles fragiles avant l&rsquo;arrivée de l&rsquo;équipe. L&rsquo;accès à une prise électrique dédiée
+        (240&nbsp;V pour la sableuse principale) et à l&rsquo;eau est requis.</p>
+      <p><strong>Conditions climatiques.</strong> Pendant la finition et les 24&nbsp;h qui suivent, la température
+        intérieure doit être maintenue entre 18 et 23&nbsp;°C. Les aires fraîchement vernies ne doivent recevoir
+        aucune circulation durant au moins 24&nbsp;h et aucun mobilier durant 72&nbsp;h.</p>
+      <p><strong>Garantie.</strong> Garantie de main-d&rsquo;œuvre de <strong>12&nbsp;mois</strong> à compter de la date de
+        livraison, couvrant les défauts d&rsquo;application. L&rsquo;usure normale, les égratignures et les dommages causés
+        par l&rsquo;eau, les animaux ou les meubles ne sont pas couverts.</p>
+      <p><strong>Échéancier et retards.</strong> Les versements doivent être reçus aux échéances prévues faute
+        de quoi les travaux pourront être suspendus. Tout solde impayé au-delà de 15&rsquo;jours porte intérêt
+        au taux de 1,5&nbsp;% par mois (18&nbsp;% par année).</p>
+      <p><strong>Exclusions.</strong> Chambres à coucher, escalier, plinthes à remplacer, teintures spéciales
+        hors inventaire courant, réparation du sous-plancher, et toute pièce non mentionnée aux aires visées.</p>
+      <p><strong>Acceptation.</strong> La signature ci-dessous, accompagnée du versement du dépôt de 20&nbsp;%,
+        tient lieu d&rsquo;acceptation de la présente soumission et de l&rsquo;ensemble des conditions qui y sont décrites.</p>
+    </div>
+
+    <!-- Signatures -->
+    <div class="sign">
+      <div>
+        <div class="line"></div>
+        <div class="cap">Isabelle Godin &middot; Date</div>
+      </div>
+      <div>
+        <div class="line"></div>
+        <div class="cap">MLP Reno &amp; Design &middot; Date</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ FOOTER BAND ============ -->
+  <div class="footer-band">
+    <div class="brand-foot">MLP Reno <span style="color:var(--copper-2)">&amp;</span> Design</div>
+    <div class="right">
+      <div><span class="copper">RBQ&nbsp;5847-0378-01</span> &middot; (450)&nbsp;500-8936 &middot; mlprenodesign.ca</div>
+      <div>Soumission GODIN-01 &middot; 8&nbsp;décembre&nbsp;2026</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
